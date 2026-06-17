@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biryani Hub — Las Vegas Takeout</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --color-bg: #ffffff;
+      --color-bg-secondary: #f9f5f0;
+      --color-bg-warm: #fff8f2;
+      --color-border: #e8e0d8;
+      --color-text-primary: #1a1008;
+      --color-text-secondary: #6b5a4e;
+      --color-text-muted: #9c8577;
+      --color-accent: #B85C1A;
+      --color-accent-light: #E8A86E;
+      --color-hero-bg1: #1A0A02;
+      --color-hero-bg2: #3D1A06;
+      --color-hero-bg3: #5C2810;
+      --color-hero-text: #FFF5EB;
+      --color-hero-muted: #C9906A;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --color-bg: #1c1208;
+        --color-bg-secondary: #251a0e;
+        --color-bg-warm: #2a1c0e;
+        --color-border: #3d2e1e;
+        --color-text-primary: #f5ebe0;
+        --color-text-secondary: #c4a882;
+        --color-text-muted: #8a6f55;
+      }
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text-primary);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      border-bottom: 0.5px solid var(--color-border);
+      background: var(--color-bg);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-logo { font-size: 20px; font-weight: 600; color: var(--color-accent); letter-spacing: -0.3px; text-decoration: none; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { font-size: 14px; color: var(--color-text-secondary); text-decoration: none; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--color-text-primary); }
+    .nav-order {
+      background: var(--color-accent);
+      color: #fff;
+      border: none;
+      padding: 8px 18px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.15s;
+    }
+    .nav-order:hover { background: #9a4c14; }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #1A0A02 0%, #3D1A06 60%, #5C2810 100%);
+      padding: 4rem 2rem 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: rgba(232, 168, 110, 0.06);
+    }
+    .hero-eyebrow { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--color-accent-light); margin-bottom: 0.75rem; }
+    .hero-title { font-size: 42px; font-weight: 600; color: #FFF5EB; line-height: 1.15; margin-bottom: 0.75rem; }
+    .hero-title span { color: var(--color-accent-light); }
+    .hero-sub { font-size: 16px; color: #C9906A; line-height: 1.7; max-width: 420px; margin-bottom: 2rem; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--color-accent-light);
+      color: #3D1A06;
+      border: none;
+      padding: 12px 26px;
+      border-radius: var(--radius-md);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.15s;
+    }
+    .btn-primary:hover { background: #d4935a; }
+    .btn-outline {
+      background: transparent;
+      color: var(--color-accent-light);
+      border: 1px solid var(--color-accent-light);
+      padding: 12px 26px;
+      border-radius: var(--radius-md);
+      font-size: 15px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.15s;
+    }
+    .btn-outline:hover { background: rgba(232,168,110,0.1); }
+    .hero-badge {
+      position: absolute;
+      top: 2rem; right: 2rem;
+      background: rgba(232,168,110,0.12);
+      border: 1px solid rgba(232,168,110,0.35);
+      border-radius: 50%;
+      width: 100px; height: 100px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .hero-badge-num { font-size: 24px; font-weight: 600; color: var(--color-accent-light); }
+    .hero-badge-txt { font-size: 11px; color: #C9906A; line-height: 1.3; }
+
+    /* STRIP */
+    .strip { display: flex; border-bottom: 0.5px solid var(--color-border); }
+    .strip-item { flex: 1; display: flex; align-items: center; gap: 10px; padding: 1rem 1.5rem; border-right: 0.5px solid var(--color-border); }
+    .strip-item:last-child { border-right: none; }
+    .strip-icon { font-size: 18px; color: var(--color-accent); }
+    .strip-text strong { display: block; font-weight: 600; font-size: 14px; color: var(--color-text-primary); }
+    .strip-text span { font-size: 12px; color: var(--color-text-secondary); }
+
+    /* SECTION */
+    .section { padding: 3rem 2rem; }
+    .section-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--color-accent); margin-bottom: 0.5rem; }
+    .section-title { font-size: 28px; font-weight: 600; color: var(--color-text-primary); margin-bottom: 2rem; }
+
+    /* MENU */
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    .menu-card { background: var(--color-bg); border: 0.5px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; transition: box-shadow 0.15s; }
+    .menu-card:hover { box-shadow: 0 4px 16px rgba(184,92,26,0.1); }
+    .menu-card-img { height: 110px; display: flex; align-items: center; justify-content: center; font-size: 52px; }
+    .menu-card-body { padding: 1rem; }
+    .menu-card-name { font-size: 15px; font-weight: 600; color: var(--color-text-primary); margin-bottom: 4px; }
+    .menu-card-desc { font-size: 13px; color: var(--color-text-secondary); line-height: 1.5; margin-bottom: 10px; }
+    .menu-card-footer { display: flex; justify-content: space-between; align-items: center; }
+    .menu-card-price { font-size: 16px; font-weight: 600; color: var(--color-accent); }
+    .menu-card-add {
+      background: var(--color-accent);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 5px 12px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .menu-card-add:hover { background: #9a4c14; }
+    .badge { font-size: 11px; padding: 2px 7px; border-radius: 4px; margin-left: 6px; font-weight: 500; }
+    .badge-spicy { background: #FAEEDA; color: #854F0B; }
+    .badge-veg { background: #EAF3DE; color: #3B6D11; }
+
+    /* SIDES */
+    .sides-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .side-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      background: var(--color-bg);
+      border: 0.5px solid var(--color-border);
+      border-radius: var(--radius-md);
+    }
+    .side-name { font-size: 14px; color: var(--color-text-primary); }
+    .side-price { font-size: 14px; font-weight: 600; color: var(--color-accent); }
+
+    /* STEPS */
+    .steps { display: flex; gap: 0; margin-bottom: 1.5rem; }
+    .step { flex: 1; text-align: center; padding: 1.25rem 0.75rem; }
+    .step-num {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: #FFF0E6;
+      border: 1px solid rgba(232,168,110,0.4);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 0.75rem;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--color-accent);
+    }
+    .step-label { font-size: 14px; font-weight: 600; color: var(--color-text-primary); margin-bottom: 4px; }
+    .step-desc { font-size: 13px; color: var(--color-text-secondary); }
+
+    .hours-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 1rem 1.25rem;
+      background: var(--color-bg-warm);
+      border: 0.5px solid rgba(232,168,110,0.4);
+      border-radius: var(--radius-md);
+    }
+    .hours-icon { font-size: 22px; color: var(--color-accent); }
+    .hours-title { font-size: 14px; font-weight: 600; color: var(--color-text-primary); }
+    .hours-sub { font-size: 13px; color: var(--color-text-secondary); }
+
+    /* REVIEWS */
+    .reviews-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .review-card {
+      background: var(--color-bg);
+      border: 0.5px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+    }
+    .review-stars { color: var(--color-accent-light); font-size: 14px; margin-bottom: 8px; }
+    .review-text { font-size: 14px; color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 10px; font-style: italic; }
+    .review-author { font-size: 13px; font-weight: 600; color: var(--color-text-primary); }
+
+    /* CTA */
+    .cta {
+      background: linear-gradient(135deg, #1A0A02, #3D1A06);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+    .cta-title { font-size: 28px; font-weight: 600; color: #FFF5EB; margin-bottom: 0.5rem; }
+    .cta-sub { font-size: 15px; color: #C9906A; margin-bottom: 2rem; }
+    .cta-actions { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+
+    /* FOOTER */
+    .footer {
+      padding: 2rem;
+      border-top: 0.5px solid var(--color-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .footer-logo { font-size: 17px; font-weight: 600; color: var(--color-accent); margin-bottom: 4px; }
+    .footer-info { font-size: 13px; color: var(--color-text-secondary); line-height: 1.7; }
+    .footer-links { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
+    .footer-links a { font-size: 13px; color: var(--color-text-secondary); text-decoration: none; }
+    .footer-links a:hover { color: var(--color-text-primary); }
+    .footer-copy { font-size: 12px; color: var(--color-text-muted); margin-top: 6px; }
+
+    .divider { height: 0.5px; background: var(--color-border); margin: 0 2rem; }
+    .bg-warm { background: var(--color-bg-warm); }
+
+    /* PHOTO SECTION */
+    .photo-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 340px;
+      border-bottom: 0.5px solid var(--color-border);
+    }
+    .photo-panel {
+      position: relative;
+      overflow: hidden;
+      background: #2a1206;
+    }
+    .photo-panel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0.9;
+    }
+    .photo-text-panel {
+      background: var(--color-bg-warm);
+      padding: 3rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .photo-text-panel .section-label { margin-bottom: 0.5rem; }
+    .photo-text-panel h2 { font-size: 26px; font-weight: 600; color: var(--color-text-primary); margin-bottom: 1rem; line-height: 1.3; }
+    .photo-text-panel p { font-size: 15px; color: var(--color-text-secondary); line-height: 1.7; margin-bottom: 1.5rem; }
+
+    /* MAP SECTION */
+    .map-section { padding: 3rem 2rem; }
+    .map-section .section-title { margin-bottom: 1rem; }
+    .map-address {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--color-text-secondary);
+      margin-bottom: 1.25rem;
+    }
+    .map-address i { color: var(--color-accent); font-size: 18px; }
+    .map-address a { color: var(--color-accent); text-decoration: none; font-weight: 500; }
+    .map-embed {
+      width: 100%;
+      height: 340px;
+      border-radius: var(--radius-lg);
+      border: 0.5px solid var(--color-border);
+      overflow: hidden;
+    }
+    .map-embed iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    @media (max-width: 600px) {
+      .photo-section { grid-template-columns: 1fr; }
+      .photo-panel { min-height: 220px; }
+      .map-embed { height: 260px; }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .hero { padding: 3rem 1.25rem 2.5rem; }
+      .hero-title { font-size: 30px; }
+      .hero-badge { width: 80px; height: 80px; top: 1.25rem; right: 1.25rem; }
+      .hero-badge-num { font-size: 20px; }
+      .strip { flex-direction: column; }
+      .strip-item { border-right: none; border-bottom: 0.5px solid var(--color-border); }
+      .strip-item:last-child { border-bottom: none; }
+      .section { padding: 2rem 1.25rem; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .sides-grid { grid-template-columns: 1fr; }
+      .steps { flex-direction: column; }
+      .footer { flex-direction: column; }
+      .divider { margin: 0 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a href="#" class="nav-logo">🍛 Biryani Hub</a>
+    <ul class="nav-links">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#location">Find us</a></li>
+    </ul>
+    <a href="tel:7024175475" class="nav-order">Order now</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">
+      <span class="hero-badge-num">4.9</span>
+      <span class="hero-badge-txt">★ rated<br>Las Vegas</span>
+    </div>
+    <p class="hero-eyebrow">Henderson, NV · Takeout</p>
+    <h1 class="hero-title">Biryani cooked<br>the <span>real way.</span></h1>
+    <p class="hero-sub">Slow-cooked dum biryani, fragrant with whole spices, made fresh every day. Pick up in 25 minutes.</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">See the menu</a>
+      <a href="#how" class="btn-outline">How it works</a>
+    </div>
+  </section>
+
+  <!-- PHOTO SECTION -->
+  <div class="photo-section">
+    <div class="photo-panel">
+      <img
+        src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=800&q=80"
+        alt="Person enjoying a bowl of aromatic biryani"
+        loading="lazy"
+      />
+    </div>
+    <div class="photo-text-panel">
+      <p class="section-label">The experience</p>
+      <h2>Made to be savoured, not just eaten.</h2>
+      <p>Every pot is sealed and slow-cooked the traditional dum way — spices, meat, and rice melding together over low heat until the rice is perfectly fluffy and every grain carries flavour.</p>
+      <a href="#menu" class="btn-primary" style="align-self: flex-start;">Explore the menu</a>
+    </div>
+  </div>
+
+  <!-- STRIP -->
+
+  <div class="strip">
+    <div class="strip-item">
+      <i class="ti ti-clock strip-icon" aria-hidden="true"></i>
+      <div class="strip-text"><strong>25 min ready</strong><span>Fresh to order</span></div>
+    </div>
+    <div class="strip-item">
+      <i class="ti ti-map-pin strip-icon" aria-hidden="true"></i>
+      <div class="strip-text"><strong>Henderson, NV</strong><span>2189 De Narvik Dr</span></div>
+    </div>
+    <div class="strip-item">
+      <i class="ti ti-phone strip-icon" aria-hidden="true"></i>
+      <div class="strip-text"><strong>(702) 417-5475</strong><span>Call to order</span></div>
+    </div>
+  </div>
+
+  <!-- MENU -->
+  <section class="section" id="menu">
+    <p class="section-label">Our menu</p>
+    <h2 class="section-title">What we make</h2>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="menu-card-img" style="background:#2a1206; padding:0; height:140px;">
+          <img
+            src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600&q=80"
+            alt="Chicken Dum Biryani with basmati rice and whole spices"
+            style="width:100%; height:100%; object-fit:cover; display:block;"
+            loading="lazy"
+          />
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">Chicken Dum Biryani <span class="badge badge-spicy">medium</span></div>
+          <p class="menu-card-desc">Basmati rice layered with tender chicken, caramelized onions & whole spices</p>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">$14.99</span>
+            <a href="tel:7024175475" class="menu-card-add">Order</a>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img" style="background:#2a1206; padding:0; height:140px;">
+          <img
+            src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600&q=80"
+            alt="Hyderabadi Dum Biryani with saffron rice and tender lamb"
+            style="width:100%; height:100%; object-fit:cover; display:block;"
+            loading="lazy"
+          />
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">Lamb Dum Biryani <span class="badge badge-spicy">hot</span></div>
+          <p class="menu-card-desc">Slow-braised lamb with saffron-infused rice, fried onions & mint raita</p>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">$16.99</span>
+            <a href="tel:7024175475" class="menu-card-add">Order</a>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img" style="background:#1a2a10; padding:0; height:140px;">
+          <img
+            src="https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?w=600&q=80"
+            alt="Veg Biryani topped with golden cashews and cauliflower"
+            style="width:100%; height:100%; object-fit:cover; object-position:center top; display:block;"
+            loading="lazy"
+          />
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">Veg Biryani <span class="badge badge-veg">veg</span></div>
+          <p class="menu-card-desc">Cauliflower, seasonal veg & fragrant spices, topped with golden cashews & raita</p>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">$11.99</span>
+            <a href="tel:7024175475" class="menu-card-add">Order</a>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img" style="background:#1a1a2a; padding:0; height:140px;">
+          <img
+            src="https://images.unsplash.com/photo-1633945274405-b6c8069047b0?w=600&q=80"
+            alt="Prawn Biryani with whole prawns resting on saffron-spiced basmati rice"
+            style="width:100%; height:100%; object-fit:cover; object-position:center center; display:block;"
+            loading="lazy"
+          />
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">Prawn Biryani <span class="badge badge-spicy">medium</span></div>
+          <p class="menu-card-desc">Whole prawns resting on spiced tomato-base basmati, garnished with fried onions</p>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">$17.99</span>
+            <a href="tel:7024175475" class="menu-card-add">Order</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SIDES -->
+  <section class="section bg-warm">
+    <p class="section-label">Sides & extras</p>
+    <h2 class="section-title">Complete your meal</h2>
+    <div class="sides-grid">
+      <div class="side-item"><span class="side-name">Chicken tikka</span><span class="side-price">$7.99</span></div>
+      <div class="side-item"><span class="side-name">Garlic naan (2pc)</span><span class="side-price">$3.99</span></div>
+      <div class="side-item"><span class="side-name">Raita</span><span class="side-price">$2.49</span></div>
+      <div class="side-item"><span class="side-name">Mango lassi</span><span class="side-price">$3.99</span></div>
+      <div class="side-item"><span class="side-name">Samosa (2pc)</span><span class="side-price">$4.99</span></div>
+      <div class="side-item"><span class="side-name">Gulab jamun</span><span class="side-price">$3.49</span></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" id="how">
+    <p class="section-label">Ordering</p>
+    <h2 class="section-title">Ready in 25 minutes</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <p class="step-label">Call us</p>
+        <p class="step-desc">Place your order by phone — we'll confirm and give you a time</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <p class="step-label">We cook</p>
+        <p class="step-desc">Fresh biryani made to order, never sitting under a lamp</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <p class="step-label">Pick up</p>
+        <p class="step-desc">Walk in, grab your order and go — no wait</p>
+      </div>
+    </div>
+    <div class="hours-box">
+      <i class="ti ti-clock hours-icon" aria-hidden="true"></i>
+      <div>
+        <p class="hours-title">Open Mon – Sun, 11am – 10pm</p>
+        <p class="hours-sub">Call ahead for large group orders · (702) 417-5475</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- REVIEWS -->
+  <section class="section" id="reviews">
+    <p class="section-label">Reviews</p>
+    <h2 class="section-title">What people say</h2>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Best biryani I've had outside of Hyderabad. The dum cooking makes all the difference."</p>
+        <p class="review-author">— Priya S., Las Vegas</p>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Huge portions, incredible flavor. Lamb biryani is unreal — come hungry."</p>
+        <p class="review-author">— Mike T., Henderson</p>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"The prawn biryani is worth every penny. Always fresh and ready fast."</p>
+        <p class="review-author">— Sarah K., Summerlin</p>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★☆</div>
+        <p class="review-text">"Authentic flavors, generous rice. The garlic naan is a must-add."</p>
+        <p class="review-author">— James R., North LV</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <h2 class="cta-title">Ready to order?</h2>
+    <p class="cta-sub">Call us or walk in — we'll have it ready in 25 minutes.</p>
+    <div class="cta-actions">
+      <a href="tel:7024175475" class="btn-primary">📞 (702) 417-5475</a>
+      <a href="#menu" class="btn-outline">View full menu</a>
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <div class="divider"></div>
+  <section class="map-section" id="location">
+    <p class="section-label">Find us</p>
+    <h2 class="section-title">Come pick up your order</h2>
+    <div class="map-address">
+      <i class="ti ti-map-pin" aria-hidden="true"></i>
+      <span>2189 De Narvik Dr, Henderson, NV 89044 &nbsp;·&nbsp;
+        <a href="https://www.google.com/maps/dir/?api=1&destination=2189+De+Narvik+Dr+Henderson+NV+89044" target="_blank" rel="noopener">Get directions ↗</a>
+      </span>
+    </div>
+    <div class="map-embed">
+      <iframe
+        title="Biryani Hub location on Google Maps"
+        src="https://maps.google.com/maps?q=2189+De+Narvik+Dr,+Henderson,+NV+89044&output=embed&z=15"
+        allowfullscreen
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+    <p style="margin-top:0.75rem; font-size:13px; color:var(--color-text-muted);">Parking available on-site. Call ahead for large group orders.</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div>
+      <div class="footer-logo">🍛 Biryani Hub</div>
+      <div class="footer-info">
+        2189 De Narvik Dr, Henderson, NV 89044<br>
+        Mon – Sun · 11am – 10pm<br>
+        (702) 417-5475
+      </div>
+      <p class="footer-copy">© 2026 Biryani Hub. All rights reserved.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#menu">Menu</a>
+      <a href="#how">How it works</a>
+      <a href="#reviews">Reviews</a>
+      <a href="tel:7024175475">Contact</a>
+    </div>
+  </footer>
+
+</body>
+</html>
